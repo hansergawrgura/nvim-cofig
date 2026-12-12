@@ -20,7 +20,7 @@ nvim/
 
 ## 安装
 
-现有配置的入口是 `~/.config/nvim/init.lua`。在 Windows 和 Ubuntu 上按 [跨平台安装指南](docs/SETUP.md) 安装。新机器克隆前请确保配置目录尚不存在，并登录获授权的 GitHub 账号。
+现有配置的入口是 `~/.config/nvim/init.lua`。在 Windows 和 Ubuntu 上按 [跨平台安装指南](docs/SETUP.md) 安装。新机器克隆前请确认目标配置目录尚不存在。
 
 ```sh
 brew install neovim gcc jdtls pyright universal-ctags

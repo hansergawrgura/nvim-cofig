@@ -1,6 +1,6 @@
 # 跨平台安装
 
-使用 Neovim 0.12 或更新版本和 Git。使用本文的克隆命令还需要 GitHub CLI。确认 `nvim --version`，用 `:echo stdpath('config')` 确认配置目录。有现有配置时先备份，再将仓库克隆到该目录。使用 GitHub CLI 克隆私有仓库前先登录。 [Neovim 安装](https://github.com/neovim/neovim/blob/master/INSTALL.md)
+使用 Neovim 0.12 或更新版本和 Git。确认 `nvim --version`，用 `:echo stdpath('config')` 确认配置目录。有现有配置时先备份，再将仓库克隆到该目录。[Neovim 安装](https://github.com/neovim/neovim/blob/master/INSTALL.md)
 
 ## Windows 11 x64
 
@@ -17,9 +17,9 @@
 
 | Shell | 临时设置 JDT LS | 克隆到默认目录 |
 | --- | --- | --- |
-| CMD | `set "JDTLS_HOME=C:\Tools\jdtls"` | `gh repo clone hansergawrgura/nvim-cofig "%LOCALAPPDATA%\nvim"` |
-| Windows PowerShell 5.1 | `$env:JDTLS_HOME = 'C:\Tools\jdtls'` | `gh repo clone hansergawrgura/nvim-cofig "$env:LOCALAPPDATA\nvim"` |
-| PowerShell 7.x | `$env:JDTLS_HOME = 'C:\Tools\jdtls'` | `gh repo clone hansergawrgura/nvim-cofig "$env:LOCALAPPDATA\nvim"` |
+| CMD | `set "JDTLS_HOME=C:\Tools\jdtls"` | `git clone https://github.com/hansergawrgura/nvim-cofig.git "%LOCALAPPDATA%\nvim"` |
+| Windows PowerShell 5.1 | `$env:JDTLS_HOME = 'C:\Tools\jdtls'` | `git clone https://github.com/hansergawrgura/nvim-cofig.git "$env:LOCALAPPDATA\nvim"` |
+| PowerShell 7.x | `$env:JDTLS_HOME = 'C:\Tools\jdtls'` | `git clone https://github.com/hansergawrgura/nvim-cofig.git "$env:LOCALAPPDATA\nvim"` |
 
 每个终端都可用 `where.exe gcc`、`where.exe clangd`、`where.exe node` 和 `where.exe pyright-langserver` 检查 PATH。Windows 的 Python 虚拟环境解释器位于 `.venv\Scripts\python.exe`。
 
@@ -37,7 +37,7 @@ sudo apt install build-essential clangd universal-ctags git python3 python3-venv
 - **Bash / Zsh**：在对应的 shell 配置中加入 `export PATH="$HOME/.local/bin:$PATH"` 和 `export JDTLS_HOME="$HOME/tools/jdtls"`。
 - **Fish**：在当前会话运行 `fish_add_path "$HOME/.local/bin"` 和 `set -gx JDTLS_HOME "$HOME/tools/jdtls"`。将第二条写入 Fish 配置即可在后续会话自动设置。
 
-默认配置目录可用 `gh repo clone hansergawrgura/nvim-cofig "$HOME/.config/nvim"`。使用了 `XDG_CONFIG_HOME` 时，以 Neovim 报告的配置目录为准。
+默认配置目录可用 `git clone https://github.com/hansergawrgura/nvim-cofig.git "$HOME/.config/nvim"`。使用了 `XDG_CONFIG_HOME` 时，以 Neovim 报告的配置目录为准。
 
 ## macOS
 
