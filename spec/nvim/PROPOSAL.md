@@ -18,6 +18,6 @@ Leader 为 `Space`。以下映射在普通模式生效。
 
 ## 首版边界
 
-- C 和 C++ 使用 Homebrew GCC 编译，使用 clangd 提供语义补全，保留缓冲区单词和 Ctags 源码符号候选。Java 和 Python 也使用各自的语言服务器。
+- C 和 C++ 使用 GNU GCC 编译，使用 clangd 提供语义补全，保留缓冲区单词和 Ctags 源码符号候选。Java 和 Python 也使用各自的语言服务器。
 - 运行入口是当前文件。C、C++ 支持单源文件及其头文件；Java 支持无包声明、类名与文件名一致的单文件程序；Python 支持直接执行脚本。
 - 暂缓 Make、CMake、Maven、Gradle、调试器和保存时格式化。Java 包项目的构建留待单独评估。

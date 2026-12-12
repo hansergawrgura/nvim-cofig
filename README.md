@@ -1,6 +1,6 @@
 # Neovim 配置与使用指南
 
-这套配置在 macOS 的 Neovim 0.12.6 上验证过，面向 C、C++、Java 和 Python 的单文件练习与小程序。Leader 是空格。
+这套配置以 Neovim 0.12 为基线，面向 C、C++、Java 和 Python 的单文件练习与小程序。Leader 是空格。
 
 ## 结构
 
@@ -20,7 +20,7 @@ nvim/
 
 ## 安装
 
-现有配置的入口是 `~/.config/nvim/init.lua`。新机器在目标目录尚不存在时，可运行 `gh repo clone hansergawrgura/nvim-cofig ~/.config/nvim`。私有仓库需要登录获授权的 GitHub 账号。
+现有配置的入口是 `~/.config/nvim/init.lua`。在 Windows 和 Ubuntu 上按 [跨平台安装指南](docs/SETUP.md) 安装。新机器克隆前请确保配置目录尚不存在，并登录获授权的 GitHub 账号。
 
 ```sh
 brew install neovim gcc jdtls pyright universal-ctags
@@ -42,7 +42,7 @@ macOS 使用 Xcode 工具链提供的 `clangd`。Java 需要可用的 JDK，JDT 
 | `Space b` | 编译当前文件，或仅检查 Python 语法 |
 | `Space r` | 编译并运行当前文件，或直接执行 Python |
 
-启用了行号、相对行号、真彩色和持久撤销。C/C++ 缩进 2 空格，Java/Python 缩进 4 空格。输入括号或引号时，`nvim-autopairs` 会插入配对字符，也支持括号内换行。
+启用了行号、相对行号、真彩色和持久撤销。C 缩进 2 空格，C++、Java、Python 缩进 4 空格，Tab 按对应宽度插入空格。输入括号或引号时，`nvim-autopairs` 会插入配对字符，也支持括号内换行。
 
 ## 补全
 
@@ -64,22 +64,24 @@ C/C++ 语义候选来自 clangd，Java 来自 JDT LS，Python 来自 Pyright。�
 
 打开一个尚不存在的命名文件，模板会自动进入缓冲区，保存后才创建磁盘文件。可以一步撤销。已有文件（含空文件）和未命名缓冲区保留原样。
 
-- `nvim main.cpp` 插入 `iostream`、`vector`、`algorithm`、`string`、`map` 等标准头文件和 `main()`。自动进入插入模式，从函数体的两个空格后开始。
+- `nvim main.cpp` 插入 `iostream`、`vector`、`algorithm`、`string`、`map` 等标准头文件和 `main()`。自动进入插入模式，从函数体的四个空格后开始。
 - `nvim main.py` 插入 `main()`、`pass` 和入口判断。
 - `nvim Hello.java` 插入 `public class Hello` 和 `main(String[] args)`。文件名需是配置支持的合法类名。
 - C 文件支持补全、缩进和运行，模板适用于上述三种扩展名。
 
 ## 编译和运行
 
-- **C / C++** 使用 Homebrew 的版本化 `gcc` / `g++`，分别采用 C17 / C++17，开启 `-Wall -Wextra`。支持单源文件和它包含的头文件。
+- **C / C++** 使用 GNU `gcc` / `g++`（macOS 用 Homebrew，Ubuntu 用系统 GCC，Windows 用 MSYS2 UCRT64），分别采用 C17 / C++17，开启 `-Wall -Wextra`。支持单源文件和它包含的头文件。
 - **Java** 使用 `javac` 编译，用 `java` 运行。单文件运行支持无包声明且类名与文件名一致的程序。
-- **Python** 优先使用活动虚拟环境，再找项目 `.venv`，最后使用 `python3`。`Space b` 仅检查语法，`Space r` 执行脚本。
+- **Python** 优先使用活动虚拟环境，再找项目 `.venv`，最后使用系统 Python 3。`Space b` 仅检查语法，`Space r` 执行脚本。
 
 运行前会保存修改，编译成功后才启动终端进程。程序可从终端输入数据，退出后仍可查看输出。构建产物放在 Neovim 缓存中，运行目录是源码所在目录。`:LocalBuild` 和 `:LocalRun` 是对应的命令入口。
 
 ## 当前决策
 
 - 使用模块化 Lua 与内置 `vim.pack`，插件版本随仓库管理。Blink 用 Lua 模糊匹配。
-- C/C++ 使用 clangd 做编辑器语义分析，由 Homebrew GCC 负责实际编译运行。clangd 可读取已有的项目编译数据库。
+- C/C++ 使用 clangd 做编辑器语义分析，由各平台的 GNU GCC 负责实际编译运行。clangd 可读取已有的项目编译数据库。
 - 首版聚焦单文件练习。项目搜索、保存时格式化、多文件构建、Maven/Gradle 和调试器暂缓。
 - 提案、技术设计和实施清单在 `spec/nvim/`。模块边界在 `ARCHITECTURE.md`，用户可见的变化记在 `CHANGELOG.md`。
+
+跨平台范围与验证状态见 [支持规范](spec/cross-platform/PRD.md) 和 [验收清单](spec/cross-platform/TASKS.md)。

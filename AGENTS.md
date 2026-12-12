@@ -6,7 +6,7 @@ This repository contains a standalone Neovim configuration for editing and runni
 
 ## Setup
 
-Use Neovim 0.12 or later on macOS. Follow the dependency and installation instructions in [README.md](README.md).
+Use Neovim 0.12 or later. See the cross-platform setup and verification notes for macOS, Ubuntu, and native Windows. Follow the dependency and installation instructions in [README.md](README.md).
 
 ## Commands
 
@@ -22,7 +22,7 @@ Update the [feature specification](spec/nvim/PROPOSAL.md) before implementing be
 
 ## Boundaries
 
-Use Homebrew GCC for C and C++ builds and clangd for editor analysis. Keep compiler artifacts, editor state, credentials, and local virtual environments outside tracked files.
+Use GNU GCC for C and C++ builds and clangd for editor analysis. Keep compiler artifacts, editor state, credentials, and local virtual environments outside tracked files.
 
 ## References
 

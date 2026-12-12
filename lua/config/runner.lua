@@ -9,16 +9,16 @@ end
 local function plan(filetype, file, output, run)
   if filetype == 'c' or filetype == 'cpp' then
     local compiler = tools.gnu_compiler(filetype)
-    if not compiler then return nil, nil, 'Install Homebrew GCC: brew install gcc' end
-    local binary = vim.fs.joinpath(output, 'program')
+    if not compiler then return nil, nil, tools.gcc_setup end
+    local binary = vim.fs.joinpath(output, tools.windows and 'program.exe' or 'program')
     local standard = filetype == 'c' and '-std=c17' or '-std=c++17'
     return { compiler, standard, '-Wall', '-Wextra', file, '-o', binary }, { binary }
   end
   if filetype == 'java' then
     local class = tools.java_class(file)
     if not class then return nil, nil, 'Use a valid Java class name as the filename' end
-    local javac, java = tools.java_tool('javac'), tools.java_tool('java')
-    if not javac or (run and not java) then return nil, nil, 'Set JAVA_HOME to a JDK' end
+    local java, javac = tools.java_pair()
+    if not java or not javac then return nil, nil, 'Set JAVA_HOME to a JDK' end
     return { javac, '-d', output, file }, { java, '-cp', output, class },
       nil, vim.fs.joinpath(output, class .. '.class')
   end

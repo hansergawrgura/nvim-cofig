@@ -1,4 +1,5 @@
 local M = {}
+local tools = require('config.tools')
 
 local function index_path(buf)
   local file = vim.api.nvim_buf_get_name(buf)
@@ -29,10 +30,10 @@ function M.setup()
     end
     local path, root, directory = index_path(buf)
     if not path then return end
-    local ctags = vim.fn.exepath('ctags')
+    local ctags = vim.fn.exepath(tools.windows and 'ctags.exe' or 'ctags')
     local version = ctags ~= '' and vim.system({ ctags, '--version' }, { text = true }):wait()
     if not version or not (version.stdout or ''):find('Universal Ctags', 1, true) then
-      vim.notify('Install Universal Ctags: brew install universal-ctags', vim.log.levels.WARN)
+      vim.notify(tools.ctags_setup, vim.log.levels.WARN)
       return
     end
     vim.fn.mkdir(directory, 'p')
@@ -42,10 +43,11 @@ function M.setup()
       '--exclude=.git', '--exclude=node_modules', '--exclude=.venv',
       '-R', '-f', temporary, root,
     }, { cwd = root, text = true }, vim.schedule_wrap(function(result)
-      local installed = result.code == 0 and vim.uv.fs_rename(temporary, path)
+      local installed, install_error
+      if result.code == 0 then installed, install_error = vim.uv.fs_rename(temporary, path) end
       if not installed then
         vim.uv.fs_unlink(temporary)
-        vim.notify('Ctags failed: ' .. vim.trim(result.stderr or ''), vim.log.levels.ERROR)
+        vim.notify('Ctags failed: ' .. vim.trim(install_error or result.stderr or ''), vim.log.levels.ERROR)
         return
       end
       if vim.api.nvim_buf_is_valid(buf) then use_index(buf) end

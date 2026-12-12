@@ -4,6 +4,7 @@
 
 ### Added
 
+- 为 Windows 和 Ubuntu 增加 GNU 工具链、语言服务器和运行器的兼容配置。
 - 添加 `Space w` 保存当前文件。
 - 配置 Neovim 的 C、C++、Java 和 Python 补全、括号配对、自动缩进及单文件构建和运行。
 - 为新建的 C++、Java 和 Python 文件自动插入入口模板。

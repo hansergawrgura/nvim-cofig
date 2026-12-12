@@ -60,8 +60,19 @@ if vim.g.local_skip_plugins ~= 1 then
   end
 end
 
-for server, command in pairs({ clangd = 'clangd', jdtls = 'jdtls', pyright = 'pyright-langserver' }) do
-  if vim.fn.executable(command) == 1 then
-    vim.lsp.enable(server)
-  end
+local tools = require('config.tools')
+local clangd = vim.fn.exepath(tools.windows and 'clangd.exe' or 'clangd')
+if clangd ~= '' then
+  vim.lsp.config('clangd', { cmd = { clangd } })
+  vim.lsp.enable('clangd')
+end
+
+local pyright = tools.pyright_command()
+if pyright then
+  vim.lsp.config('pyright', { cmd = pyright })
+  vim.lsp.enable('pyright')
+end
+
+if tools.jdtls_command() then
+  vim.lsp.enable('jdtls')
 end
